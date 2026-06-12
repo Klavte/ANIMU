@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ANIMU — 个人动画观看管理，基于 bangumi.tv 数据">
+  <meta name="theme-color" content="#faf5f5">
+  <title>ANIMU — 动画观看管理</title>
+
+  <!-- Fonts: Syne for headings, DM Sans for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ PRELOADER ============ -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-bar-wrap">
+      <div class="preloader-bar"></div>
+    </div>
+    <div class="preloader-percent">0%</div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <a href="#home" class="header-logo" aria-label="回到首页">ANIMU</a>
+    <nav class="header-nav">
+      <a href="#home" class="header-link header-link--active">作品</a>
+      <button class="header-link header-search-btn" id="btn-search" aria-label="搜索添加动画">+ 搜索添加</button>
+    </nav>
+  </header>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main id="app">
+
+    <!-- HOME VIEW -->
+    <div id="view-home" class="view">
+      <!-- Tab bar -->
+      <div class="home-tabs">
+        <button class="home-tab home-tab--active" data-tab="shelf">动画书架</button>
+        <button class="home-tab" data-tab="calendar">动画日期</button>
+      </div>
+
+      <div class="home-sections-wrap">
+        <!-- Shelf section (carousel) -->
+        <div class="home-section home-section--active" id="section-shelf">
+          <!-- Playlist bar -->
+          <div class="playlist-bar" id="playlist-bar">
+            <div class="playlist-tabs" id="playlist-tabs">
+              <!-- Dynamically populated -->
+            </div>
+            <button class="playlist-add-btn" id="playlist-add" title="新建列表">+</button>
+          </div>
+          <div class="carousel-wrap">
+            <div class="carousel" id="carousel">
+              <!-- Dynamically populated by app.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Calendar section -->
+        <div class="home-section" id="section-calendar">
+          <div class="home-calendar" id="home-calendar">
+            <!-- Dynamically populated by app.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Calendar tooltip -->
+      <div class="calendar-tooltip" id="calendar-tooltip"></div>
+    </div>
+
+    <!-- DETAIL VIEW (hidden by default) -->
+    <div id="view-detail" class="view view--hidden view--hidden-left">
+      <!-- Dynamically populated by app.js -->
+    </div>
+
+  </main>
+
+  <!-- ============ SEARCH OVERLAY ============ -->
+  <div id="search-overlay" class="search-overlay">
+    <div class="search-container">
+      <div class="search-header">
+        <input type="text" id="search-input" class="search-input" placeholder="搜索动画名称（支持中文/日文/英文）..." autocomplete="off">
+        <button class="search-close" id="search-close" aria-label="关闭搜索">&times;</button>
+      </div>
+      <div class="search-hint">输入关键词，从 bangumi.tv 搜索动画并添加到你的收藏</div>
+      <div class="search-results" id="search-results">
+        <div class="search-empty">输入动画名称开始搜索</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ COMMENTS OVERLAY ============ -->
+  <div id="comments-overlay" class="comments-overlay">
+    <div class="comments-panel" id="comments-panel">
+      <!-- Dynamically populated by app.js -->
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
